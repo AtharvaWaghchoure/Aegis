@@ -1,0 +1,7 @@
+packages:
+  - "contracts"
+  - "facilitator"
+  - "oracle"
+  - "mcp"
+  - "demo-seller"
+  - "frontend"
