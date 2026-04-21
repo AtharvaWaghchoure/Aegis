@@ -1,0 +1,12 @@
+{
+  "network": "kite-testnet",
+  "chainId": "2368",
+  "deployedAt": "2026-04-25T15:29:06.089Z",
+  "deployer": "0x8108ac6F8eb2945E11938176b7c3EdfC17fF478c",
+  "settlementToken": "0x8E04D099b1a8Dd20E6caD4b2Ab2B405B98242ec9",
+  "contracts": {
+    "StakeRegistry": "0x9902fDc616A983aa3AFA1Ac322d635534B6D2777",
+    "AegisPool": "0xF93e738Ae680216718BA56faA08492ec744C0990",
+    "ClaimResolver": "0x701f18735b70A20Fa1872D33daB7D387F608d0e6"
+  }
+}
