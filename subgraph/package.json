@@ -1,0 +1,15 @@
+{
+  "name": "@aegis/subgraph",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "goldsky subgraph deploy aegis/v0.1.0 --path .",
+    "deploy:instant": "goldsky subgraph deploy aegis-instant/v0.1.0 --from-abi abis/AegisPool.json --network kite-ai-testnet"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.71.2",
+    "@graphprotocol/graph-ts": "^0.35.1"
+  }
+}

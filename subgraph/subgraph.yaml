@@ -1,0 +1,84 @@
+specVersion: 0.0.5
+description: "Aegis Protocol — insurance pool, stake registry, and reputation leaderboard on Kite AI"
+repository: https://github.com/your-handle/aegis
+
+schema:
+  file: ./schema.graphql
+
+dataSources:
+  - kind: ethereum/contract
+    name: StakeRegistry
+    network: kite-ai-testnet
+    source:
+      address: "0x9902fDc616A983aa3AFA1Ac322d635534B6D2777"
+      abi: StakeRegistry
+      startBlock: 21000000
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Seller
+        - SlashEvent
+      abis:
+        - name: StakeRegistry
+          file: ./abis/StakeRegistry.json
+      eventHandlers:
+        - event: SellerRegistered(indexed address,indexed address,uint256)
+          handler: handleSellerRegistered
+        - event: StakeSlashed(indexed address,uint256,uint8,string)
+          handler: handleStakeSlashed
+        - event: DeliveryRecorded(indexed address,uint8,uint256)
+          handler: handleDeliveryRecorded
+      file: ./src/mappings/stakeRegistry.ts
+
+  - kind: ethereum/contract
+    name: AegisPool
+    network: kite-ai-testnet
+    source:
+      address: "0xF93e738Ae680216718BA56faA08492ec744C0990"
+      abi: AegisPool
+      startBlock: 21000000
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - InsuredPayment
+        - ClaimPaidEvent
+        - PoolStat
+      abis:
+        - name: AegisPool
+          file: ./abis/AegisPool.json
+      eventHandlers:
+        - event: InsuranceCreated(indexed bytes32,indexed address,indexed address,uint256,uint256,bytes32,uint64)
+          handler: handleInsuranceCreated
+        - event: ClaimPaid(indexed bytes32,indexed address,uint256,uint256,uint256)
+          handler: handleClaimPaid
+      file: ./src/mappings/aegisPool.ts
+
+  - kind: ethereum/contract
+    name: ClaimResolver
+    network: kite-ai-testnet
+    source:
+      address: "0x701f18735b70A20Fa1872D33daB7D387F608d0e6"
+      abi: ClaimResolver
+      startBlock: 21000000
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - PaymentRecord
+        - OracleAttestation
+      abis:
+        - name: ClaimResolver
+          file: ./abis/ClaimResolver.json
+      eventHandlers:
+        - event: PaymentRecorded(indexed bytes32,indexed address,indexed address,uint256,uint256,bytes32,uint64)
+          handler: handlePaymentRecorded
+        - event: OracleAttested(indexed bytes32,bool,string)
+          handler: handleOracleAttested
+        - event: ClaimResolved(indexed bytes32,bool,uint256,uint256)
+          handler: handleClaimResolved
+      file: ./src/mappings/claimResolver.ts
