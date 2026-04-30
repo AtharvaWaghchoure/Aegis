@@ -1,0 +1,80 @@
+type Seller @entity {
+  id:              ID!          # wallet address
+  passportAddress: Bytes!
+  stakeAmount:     BigInt!
+  reputation:      Int!
+  totalDeliveries: BigInt!
+  totalSlashes:    BigInt!
+  active:          Boolean!
+  registeredAt:    BigInt!
+  updatedAt:       BigInt!
+  slashes:         [SlashEvent!]! @derivedFrom(field: "seller")
+  payments:        [PaymentRecord!]! @derivedFrom(field: "seller")
+}
+
+type SlashEvent @entity {
+  id:          ID!              # txHash-logIndex
+  seller:      Seller!
+  amount:      BigInt!
+  newRep:      Int!
+  reason:      String!
+  blockNumber: BigInt!
+  timestamp:   BigInt!
+}
+
+type InsuredPayment @entity {
+  id:             ID!           # paymentHash
+  buyer:          Bytes!
+  seller:         Bytes!
+  amount:         BigInt!
+  premium:        BigInt!
+  constraintHash: Bytes!
+  deadline:       BigInt!
+  refunded:       Boolean!
+  blockNumber:    BigInt!
+  timestamp:      BigInt!
+}
+
+type ClaimPaidEvent @entity {
+  id:          ID!
+  paymentHash: Bytes!
+  buyer:       Bytes!
+  amount:      BigInt!
+  fromPool:    BigInt!
+  fromStake:   BigInt!
+  blockNumber: BigInt!
+  timestamp:   BigInt!
+}
+
+type PaymentRecord @entity {
+  id:             ID!           # paymentHash
+  seller:         Seller!
+  buyer:          Bytes!
+  amount:         BigInt!
+  premium:        BigInt!
+  constraintHash: Bytes!
+  deadline:       BigInt!
+  status:         String!       # "Pending" | "Resolved" | "Expired"
+  oracleSuccess:  Boolean
+  attestation:    OracleAttestation
+  blockNumber:    BigInt!
+  timestamp:      BigInt!
+}
+
+type OracleAttestation @entity {
+  id:          ID!
+  payment:     PaymentRecord!
+  success:     Boolean!
+  evidence:    String!
+  blockNumber: BigInt!
+  timestamp:   BigInt!
+}
+
+type PoolStat @entity {
+  id:                    ID!   # "global"
+  totalPremiumCollected: BigInt!
+  totalClaimsPaid:       BigInt!
+  totalClaimsCount:      BigInt!
+  poolBalance:           BigInt!
+  updatedAt:             BigInt!
+}
